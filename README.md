@@ -1,63 +1,7 @@
 # HRmodernization
 
-In this repo, I will add few ER diagrams that can helpful in modernizing HR environments, especially for data warehousing purposes.  
+In this repo, I will add few ER diagrams that can be helpful in modernizing HR Data Warehousing environments.
 
-## Relationships Overview
-### Personnel are linked to positions and organizational units.
-### Positions are linked to location, job codes, and pay grades.
-### Career history tracks personnel movement across roles and pay levels.
-### Date dimension helps analyze trends over time.
- 
-  ### EmployeeHeadcount
-  ![personeel headcount](https://github.com/user-attachments/assets/e2b53dbe-53de-4bc3-a7e4-5810e5141cb8)
-  ### CareerHistory
-  ![career history](https://github.com/user-attachments/assets/d65fb656-22b1-4252-b333-a3b7a340159d)
-  ### OpenPositions
-  ![open positions](https://github.com/user-attachments/assets/15a10f40-6a52-4e18-8fcd-63e57079b268)
+U.S. Office of Personnel Management (OPM) is an excellent source for datasets, which they describe as employee cubes (https://www.fedscope.opm.gov/employment.aspx).  Using this as a starting point, I created a relational data model that is extensible, so as to incorporate new datasets every month.
 
-## 1. Fact Tables (Core Data)
-- f_prsnl_headcount (Personnel Headcount)
-
- - Tracks the number of personnel, their age, years of service, and work schedule.
- - Connected to d_personnel, d_position, d_date, d_veteran_status.
-
-- f_open_position (Job Openings)
- - Contains details on open positions, their status, and authorization.
- - Connected to d_position, d_location, d_date, d_career_field.
-
-= f_career_history (Employee Career Movements)
- - Logs changes in personnel positions, salary, and roles.
- - Connected to d_personnel, d_position, d_pay_grade, d_date, d_org_structure.
-
-## 2. Dimension Tables (Supporting Information)
-
-- d_personnel (Employee details)
- - Stores personal information, employment type, supervisor, and job history.
-
-- d_position (Job Position)
- - Details about job roles, related department, and organization structure.
-
--d_org_structure (Organization Hierarchy)
- - Defines department structures, reporting levels, and hierarchies.
-
-- d_location (Work Locations)
- - Captures office addresses, cities, and country codes.
-
-- d_date (Time Dimension)
- - Tracks key date attributes like fiscal years, quarters, and holidays.
-
-- d_career_field & d_career_specialty (Job Categories)
- - Define broad job families and specialized skills.
-
-- d_pay_plan, d_pay_grade, d_pay_step (Compensation Details)
- - Manage employee pay structures.
-   
-- d_employee_type & d_employee_subtype (Employment Types)
- - Distinguish full-time, part-time, contractor roles.
-
-- d_language_skill (Language Proficiency)
-  - Tracks employee language skills and proficiency levels.
-
-- d_manager_level (Management Hierarchy)
-  - Defines levels of management positions.
-
+[![](https://mermaid.ink/img/pako:eNp9V11vozAQ_CsWUt_a6tR7urz5wMmhkmKB0yqnSBGX0ARdgYgQnaq2__38BSbZJX1I8eywOzb2Dnx4m3qbexMvb4Ii2zVZuaqI_JtSXwRUUPJhxoQUVUvy8lBsycrjjyuvw49tU1Q7osgpE-swkPHpI2nrHpozQdU1uIfOluniZ8-nM_bkLwEriv2eIq-pCOMnJBWLnqNhKkBhwZDBgsVIqlnKZombhRwiktJhLjlkyTNgxb4TLq8XHK8nYT8eEtdSGGTxoShOlzyiMFdKo6EwOaTJch2xZxZBrmDzoUQ1hqQFl1MLU8eyQJzAJyVi6p4A53H4JObsCc7lJU4eU_9Xz7VjFuBMQcU5VQKLFNuBzI8DNtx_bB2Eg0lVp_JP3hA251G81NLOA2a9LkD5dA3yZf6Z38vN7Q4KdiCQAzMNI6lOSpTh_H53f0sevj18__YDzoulfhJytXckNT60RV1lb2SbHzdNoUfulm3W5iSc8zgRXe5AQfUrKcpD3bQd9Wwu5uCBGfTHE1EvY2LJUVBAFOGhtQQirjvyQJ7pC4g2GYDaDCgQFF8QZDVsh0FXQ8WwTH2bAfm6doSk0yE4BQUjc9AwUlo2LlC0722u6sViq06GLHU6KtbEMAGu54GEpu8g2WQATtyAAqJTOkdBhDoiUPVaoK7ryIg-HcJy2Y4Mc_HLBR-E4FQ1JpAc8YLjKCBba0BRTPnQJID83lAQ_SaGppRWAlP1foPlkkE6m-GoQGC4dBYVeFlUpvMyqNYZHyZXRREJFhYjydBe44wSiDCGitSXAVjdgAJBkbK954Kizp2Rwi8prKsxgWcZLa09HK9t_B4rbqMC92Nt9pgPd68F-GurjmIpb25Ikr9lymGP--JwJP-Kdk82WbMtpAEX7Tup6laHJxcvzZ-fd3f1B3xHmCg_7t8LOjGXt1k7VmRji2PE3hoVVQ6uJLTZlE2NsZxVKa72oDGqshZFMnYyLk-biRGXXkk3MApFlsMrTN2xFU234jFi1441kV8Redb9FNt0tVG66myaZtrKKG_QWjTdjkcf0aALKL48tWNUd3IV0Y6uks1Z69nCfV4gO9acIrtT9dlQZO_WK_OmzIqt_FbUR2zltfu8zFeeom6z5q-ifUledmrr9L3aeJO2OeW3XlOfdntv8pq9HeXodFDvqPZbs6Mcsup3XZeW9PUfMYEXyg?type=png)](https://mermaid.live/edit#pako:eNp9V11vozAQ_CsWUt_a6tR7urz5wMmhkmKB0yqnSBGX0ARdgYgQnaq2__38BSbZJX1I8eywOzb2Dnx4m3qbexMvb4Ii2zVZuaqI_JtSXwRUUPJhxoQUVUvy8lBsycrjjyuvw49tU1Q7osgpE-swkPHpI2nrHpozQdU1uIfOluniZ8-nM_bkLwEriv2eIq-pCOMnJBWLnqNhKkBhwZDBgsVIqlnKZombhRwiktJhLjlkyTNgxb4TLq8XHK8nYT8eEtdSGGTxoShOlzyiMFdKo6EwOaTJch2xZxZBrmDzoUQ1hqQFl1MLU8eyQJzAJyVi6p4A53H4JObsCc7lJU4eU_9Xz7VjFuBMQcU5VQKLFNuBzI8DNtx_bB2Eg0lVp_JP3hA251G81NLOA2a9LkD5dA3yZf6Z38vN7Q4KdiCQAzMNI6lOSpTh_H53f0sevj18__YDzoulfhJytXckNT60RV1lb2SbHzdNoUfulm3W5iSc8zgRXe5AQfUrKcpD3bQd9Wwu5uCBGfTHE1EvY2LJUVBAFOGhtQQirjvyQJ7pC4g2GYDaDCgQFF8QZDVsh0FXQ8WwTH2bAfm6doSk0yE4BQUjc9AwUlo2LlC0722u6sViq06GLHU6KtbEMAGu54GEpu8g2WQATtyAAqJTOkdBhDoiUPVaoK7ryIg-HcJy2Y4Mc_HLBR-E4FQ1JpAc8YLjKCBba0BRTPnQJID83lAQ_SaGppRWAlP1foPlkkE6m-GoQGC4dBYVeFlUpvMyqNYZHyZXRREJFhYjydBe44wSiDCGitSXAVjdgAJBkbK954Kizp2Rwi8prKsxgWcZLa09HK9t_B4rbqMC92Nt9pgPd68F-GurjmIpb25Ikr9lymGP--JwJP-Kdk82WbMtpAEX7Tup6laHJxcvzZ-fd3f1B3xHmCg_7t8LOjGXt1k7VmRji2PE3hoVVQ6uJLTZlE2NsZxVKa72oDGqshZFMnYyLk-biRGXXkk3MApFlsMrTN2xFU234jFi1441kV8Redb9FNt0tVG66myaZtrKKG_QWjTdjkcf0aALKL48tWNUd3IV0Y6uks1Z69nCfV4gO9acIrtT9dlQZO_WK_OmzIqt_FbUR2zltfu8zFeeom6z5q-ifUledmrr9L3aeJO2OeW3XlOfdntv8pq9HeXodFDvqPZbs6Mcsup3XZeW9PUfMYEXyg)
