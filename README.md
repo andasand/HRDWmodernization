@@ -19,15 +19,13 @@ Databases falls into 2 broad categores:
 
 Relational databases organize data into tables with rows and columns.  Predefined relationships in the form of primary and foreign keys act as constraints ensuring data integrity.  They are also ACID compliant.
 With in a relational database, we can build either normalized or non-normalized (dimensional) data models.  
+
 The term normalized comes from set theory and relational algebra.  By following a set of rules (Normal Forms: 1NF, 2NF, 3NF, etc), we can organize data into a set of tables that reduces data redundancy and ensures data integrity.
 
 - 1NF: each column has atomic values (no repeating groups)
-- 2NF: all non-key attributes depend on the entire primary key
-- 3NF: 
+- 2NF: split tables so that all non-key attributes depend on the entire primary key
+- 3NF: move dependent attributes to a new table where they depend directly on a primary key
 
-In this repo, I will add few ER diagrams that can be helpful in modernizing HR Data Warehousing environments.
+A normalized model (OLTP) is great for applications needing real-time transaction processing where inserts, updates, and deletes happen frequently.  In the end, we have a lot of small tables connected by foreign keys, which avoids duplication and enforces constraints.  Applications providing enteprise resource planning (ERP), customer resource management (CRM), and other operational solutions (ex: banking transactions) are powered by normalized data models.
 
-U.S. Office of Personnel Management (OPM) is an excellent source for datasets, where they provide details on employee cubes used in everyday analysis (https://www.fedscope.opm.gov/employment.aspx).  Using this as a starting point, I created a relational data model that is extensible, so as to incorporate new datasets every month.
-
-![extensible employee cube drawio](https://github.com/user-attachments/assets/7cb10a86-8eae-4d1c-a05a-cca1e967cc77)
-
+On the other hand, dimensional models (OLAP) have few large tables (fact and dimension) that make for faster querying.  They are primarily used in data warehousing and great for business intelligence solutions.
