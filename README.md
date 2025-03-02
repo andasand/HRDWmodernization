@@ -2,15 +2,28 @@
 
 A database is a storage space for data.  Database designers and data architects work to create structures inside the database that can store data.  In buidling and running computer applications, developers use databases to write data into, read from, update records, and even delete records.  A database design that allows redundent data would encounter problems with deletion, udates, and insertion.  As such, it is important to design models that ensure data integrity.
 
-Within organizations, we can expect 3 types of data stores:
-1. Data Origination Systems (Operations Data Stores - ODS, Online Transaction Processing systems - OLTP)
-2. Data Warehousing Systems (Normalized Data Stores - NDS, Dimensional Data Stores - DDS, Data Marts)
-3. Outputs of a Data Warehouse (Online Analytical Processing - OLAP, Multidimensional Databases - MDB/Cube)
+In this [video](https://www.youtube.com/watch?v=bZoO48yPi-Q&list=PLHnfxPFOoKcrVJj_zuD6g01FuPJ2CWYLe) from Software Architecture Academy on youtube are 2 helpful image.
 
-In this [video](https://www.youtube.com/watch?v=bZoO48yPi-Q&list=PLHnfxPFOoKcrVJj_zuD6g01FuPJ2CWYLe) from Software Architecture Academy on youtube is a helpful image.
+Within organizations, we can expect 3 types of data stores:
+1. Data Origination Systems (ODS, OLTP)
+2. Data Warehousing Systems (NDS, DDS, Data Marts)
+3. Outputs of a Data Warehouse (OLAP, MDB/Cube)
 
 ![data stores](https://github.com/user-attachments/assets/26fd7c91-771f-49ae-893b-3a99d7dea615)
 
+Databases falls into 2 broad categores:
+1. Relational
+2. Non-relational
+   
+![data stores 2](https://github.com/user-attachments/assets/a19d9795-4d88-4323-872e-f4e55861409a)
+
+Relational databases organize data into tables with rows and columns.  Predefined relationships in the form of primary and foreign keys act as constraints ensuring data integrity.  They are also ACID compliant.
+With in a relational database, we can build either normalized or non-normalized (dimensional) data models.  
+The term normalized comes from set theory and relational algebra.  By following a set of rules (Normal Forms: 1NF, 2NF, 3NF, etc), we can organize data into a set of tables that reduces data redundancy and ensures data integrity.
+
+- 1NF: each column has atomic values (no repeating groups)
+- 2NF: all non-key attributes depend on the entire primary key
+- 3NF: 
 
 In this repo, I will add few ER diagrams that can be helpful in modernizing HR Data Warehousing environments.
 
