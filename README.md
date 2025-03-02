@@ -1,6 +1,16 @@
 # HRDWmodernization
 
-A database is a storage space for data.  Developers can use database management systems (DBMS) to provide structure for data.  Database designers and data architects work at this stage.    In buidling and running computer applications, developers use databases to write data into, read from, update records, and even delete records in some cases.  A database design that allows redundent data would encounter problems with deletion, udates, and insertion.  As such, it is important to design models that ensure data integrity.
+A database is a storage space for data.  Database designers and data architects work to create structures inside the database that can store data.  In buidling and running computer applications, developers use databases to write data into, read from, update records, and even delete records.  A database design that allows redundent data would encounter problems with deletion, udates, and insertion.  As such, it is important to design models that ensure data integrity.
+
+Within organizations, we can expect 3 types of data stores:
+1. Data Origination Systems (Operations Data Stores - ODS, Online Transaction Processing systems - OLTP)
+2. Data Warehousing Systems (Normalized Data Stores - NDS, Dimensional Data Stores - DDS, Data Marts)
+3. Outputs of a Data Warehouse (Online Analytical Processing - OLAP, Multidimensional Databases - MDB/Cube)
+
+In this [video](https://www.youtube.com/watch?v=bZoO48yPi-Q&list=PLHnfxPFOoKcrVJj_zuD6g01FuPJ2CWYLe) from Software Architecture Academy on youtube is a helpful image.
+
+![data stores](https://github.com/user-attachments/assets/26fd7c91-771f-49ae-893b-3a99d7dea615)
+
 
 In this repo, I will add few ER diagrams that can be helpful in modernizing HR Data Warehousing environments.
 
