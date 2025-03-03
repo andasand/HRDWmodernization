@@ -8,3 +8,5 @@ From [MS Dataverse](https://learn.microsoft.com/en-us/dynamics365/human-resource
 - Worker Personal Details table houses biographical information, such as name, date of birth, ethnicity, disability status, veteran status, marital status, and telephone number.
 - Worker Personal Identification Number table captures information like SSN and work permit number.  This table connects to Worker Person Identification Type (SSN, Passport) table and Person Identification Issuing Agency (relevant government agency).
 - Similarly, we have tables for worker address, employment, worker fixed compensation (salary details), worker bank account, ethic origin and language, and fixed compensation event (which tracks changes in salary, bonuses). 
+
+The dimensional data model for employee_salary is [here](https://github.com/andasand/HRDWmodernization/blob/main/DDS/employee_ddm.md).
