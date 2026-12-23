@@ -29,3 +29,7 @@ The term normalized comes from set theory and relational algebra.  By following 
 A normalized model (OLTP) is great for applications needing real-time transaction processing where inserts, updates, and deletes happen frequently.  In the end, we have a lot of small tables connected by foreign keys, which avoids duplication and enforces constraints.  Applications providing enteprise resource planning (ERP), customer resource management (CRM), and other operational solutions (ex: banking transactions) are powered by normalized data models.
 
 On the other hand, dimensional models (OLAP) have few large tables (fact and dimension) that make for faster querying.  They are primarily used in data warehousing and great for business intelligence solutions.
+
+## Capstone-style project documentation
+
+See the [capstone dossier](docs/capstone/README.md) for the project question, evidence, requirements, architecture diagram, ethical and sustainability considerations, illustrative code, evaluation plan and reflection. This is a documentation framework; it does not imply course approval or validated deployment.
